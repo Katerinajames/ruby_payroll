@@ -97,6 +97,56 @@ end
     @gross_sales * @commission_rate
   end
   
+def to_s
+    "Commission Employee: #{super}"
+  end
+end
+
+class BasePlusCommissionEmployee < CommissionEmployee
+  def initialize(first, last, ssn, gross_sales, commission_rate, base_salary)
+    super(first, last, ssn, gross_sales, commission_rate)
+    self.base_salary = base_salary
+  end
+
+  def base_salary=(salary)
+    raise ArgumentError, "Base salary must be greater than or equal to 0.0" unless salary >= 0.0
+    @base_salary = salary
+  end
+
+  def earnings
+    @base_salary + super
+  end
+
+
+ def to_s
+    "Base-Plus Commission Employee: #{super}"
+  end
+end
+
+# ====================== DEMO / TEST ======================
+
+if __FILE__ == $0
+  puts "=== Employee Payroll System Demo ===\n\n"
+
+  employees = [
+    SalariedEmployee.new("John", "Smith", "111-11-1111", 800.00),
+    HourlyEmployee.new("Karen", "Price", "222-22-2222", 16.75, 40),
+    CommissionEmployee.new("Sue", "Jones", "333-33-3333", 10_000, 0.06),
+    BasePlusCommissionEmployee.new("Bob", "Lewis", "444-44-4444", 5_000, 0.04, 300)
+  ]
+
+  employees.each do |emp|
+    puts emp
+    puts "Earnings: $#{'%.2f' % emp.earnings}"
+    puts "-" * 40
+  end
+
+  puts "\nPolymorphic earnings calculation:"
+  employees.each { |e| puts "#{e.class}: $#{'%.2f' % e.earnings}" }
+end
+
+
+
 
 
 
